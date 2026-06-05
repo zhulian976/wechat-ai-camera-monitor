@@ -1,0 +1,9 @@
+{
+  "cameras": {
+    "A": {
+      "name": "Demo Barn",
+      "location": "North pen",
+      "device_id": "CAMERA_DEVICE_ID"
+    }
+  }
+}

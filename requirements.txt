@@ -1,0 +1,6 @@
+apscheduler
+cos-python-sdk-v5
+flask
+numpy
+opencv-python-headless
+requests

@@ -1,0 +1,57 @@
+# OpenClaw MCP 工具配置说明
+# 将以下内容合并到你的 openclaw.json 的 mcpServers 或 tools 段落中
+
+# ============================================================
+# 在 openclaw.json 里添加以下 tools 配置：
+# ============================================================
+
+{
+  "tools": [
+    {
+      "name": "create_task",
+      "description": "创建摄像头监控任务",
+      "url": "http://127.0.0.1:5000/task/create",
+      "method": "POST",
+      "parameters": {
+        "channel_id": "当前用户的频道ID，从系统上下文获取",
+        "camera_id": "摄像头编号，如A、B、C",
+        "event_desc": "要监控的事件描述，来自用户的原始表述"
+      }
+    },
+    {
+      "name": "stop_task",
+      "description": "停止摄像头监控任务",
+      "url": "http://127.0.0.1:5000/task/stop",
+      "method": "POST",
+      "parameters": {
+        "channel_id": "当前用户的频道ID",
+        "camera_id": "要停止的摄像头编号，如A、B（stop_all为true时可不填）",
+        "stop_all": "是否停止该用户所有任务，true或false"
+      }
+    },
+    {
+      "name": "list_tasks",
+      "description": "查询当前运行中的监控任务",
+      "url": "http://127.0.0.1:5000/task/list",
+      "method": "POST",
+      "parameters": {
+        "channel_id": "当前用户的频道ID"
+      }
+    },
+    {
+      "name": "camera_list",
+      "description": "查询系统中所有可用摄像头",
+      "url": "http://127.0.0.1:5000/camera/list",
+      "method": "GET",
+      "parameters": {}
+    }
+  ]
+}
+
+# ============================================================
+# channel_id 的获取方式：
+# OpenClaw 在处理消息时会在上下文中注入当前频道ID。
+# 在 System Prompt 里加一句：
+# "调用工具时，channel_id 固定填写当前会话的 channel_id：{{channel_id}}"
+# OpenClaw 会自动替换 {{channel_id}} 为实际值。
+# ============================================================
